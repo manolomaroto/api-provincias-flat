@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const { arrayOfStringsValidator } = require('./validators/arrayOfStrings');
 
 const Provincia = sequelize.define('Provincia', {
     id: {
@@ -27,6 +28,20 @@ const Provincia = sequelize.define('Provincia', {
         type: DataTypes.FLOAT,
         allowNull: false,
     },
+    idiomas: {
+        type: DataTypes.JSON,
+        allowNull: true,
+        validate: {
+            isArrayOfStrings: arrayOfStringsValidator('idiomas'),
+        },
+    },
+    limites: {
+        type: DataTypes.JSON,
+        allowNull: true,
+        validate: {
+            isArrayOfStrings: arrayOfStringsValidator('limites'),
+        },
+    }
 }, {
     tableName: 'provincias',
     timestamps: false,
